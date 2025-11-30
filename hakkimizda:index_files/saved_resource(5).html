@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)https://fiddle.jshell.net/_display/?editor_console=true -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title></title>
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <script type="text/javascript" src="./dummy.js"></script>
+
+
+
+    <style id="compiled-css" type="text/css">
+      /* SAYFAYA ÖZEL STİLLER: HAKKIMIZDA SAYFASI */
+
+.about-hero {
+    background-color: #d4edda; /* Hafif yeşil tonu */
+    padding: 60px 5%;
+    text-align: center;
+    border-bottom: 3px solid #28a745; /* Yeşil çizgi */
+    color: #155724;
+}
+
+.about-hero h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.about-content {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 5%;
+}
+
+.content-box {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.content-box h2 {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 1.8em;
+}
+
+.content-box p {
+    text-align: left;
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 20px;
+    text-align: center;
+}
+
+.feature-item {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.feature-item h3 {
+    color: #28a745;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+/* Mobil uyum kuralı (eğer eksikse, bunu da ekle): */
+@media (max-width: 768px) {
+    /* ... diğer mobil kurallar ... */
+    .features-grid {
+        flex-direction: column;
+    }
+}
+
+      /* EOS */
+    </style>
+
+    <style type="text/css">
+      :root {
+        color-scheme: light;
+      }
+    </style>
+
+    <script id="insert"></script>
+
+      <script src="./stringify.js" charset="utf-8"></script>
+      <script>
+        const customConsole = (w) => {
+          const pushToConsole = (payload, type) => {
+            w.parent.postMessage({
+              console: {
+                payload: stringify(payload),
+                type:    type
+              }
+            }, "*")
+          }
+
+          w.onerror = (message, url, line, column) => {
+            // IMPORTANT: the line needs to correspond with the REF:LINE
+            // unfortunately this number needs to be altered every time this view is changed
+            line = line - 117
+            if (line < 0){
+              pushToConsole(message, "error")
+            } else {
+              pushToConsole(`[Line ${line}] ${message}`, "error")
+              // pushToConsole(`[${line}:${column}] ${message}`, "error")
+            }
+          }
+
+          let console = (function(systemConsole){
+            return {
+              log: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "log")
+                systemConsole.log.apply(this, args)
+              },
+              info: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "info")
+                systemConsole.info.apply(this, args)
+              },
+              warn: function(){
+                let args = Array.from(arguments)
+                pushToConsole(args, "warn")
+                systemConsole.warn.apply(this, args)
+              },
+              error: function(){
+                let args = Array.from(arguments) // REF:LINE
+                pushToConsole(args, "error")
+                systemConsole.error.apply(this, args)
+              },
+              system: function(arg){
+                pushToConsole(arg, "system")
+              },
+              clear: function(){
+                systemConsole.clear.apply(this, {})
+              },
+              time: function(){
+                let args = Array.from(arguments)
+                systemConsole.time.apply(this, args)
+              },
+              assert: function(assertion, label){
+                if (!assertion){
+                  pushToConsole(label, "log")
+                }
+
+                let args = Array.from(arguments)
+                systemConsole.assert.apply(this, args)
+              }
+            }
+          }(window.console))
+
+          window.console = { ...window.console, ...console }
+
+          console.system("Running fiddle")
+        }
+
+        if (window.parent){
+          customConsole(window)
+        }
+      </script>
+  </head>
+  <body>
+    
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Hakkımızda - Hatice Büyükbeşe Ortaokulu</title>
+    
+    <link rel="stylesheet" href="./style.css"> 
+
+
+
+    <header class="navbar">
+        <div class="logo">🌟 Hatice Büyükbeşe Ortaokulu 🌟</div>
+        <nav>
+            <a href="https://fiddle.jshell.net/index.html">ANA SAYFA</a>
+            <a href="https://fiddle.jshell.net/hakkimizda.html">HAKKIMIZDA</a>
+            <a href="https://fiddle.jshell.net/kurallar.html">OKUL KURALLARI</a>
+            <a href="https://fiddle.jshell.net/duyurular.html">DUYURULAR</a>
+        </nav>
+    </header>
+
+    <main class="about-page-main">
+        <section class="page-hero about-hero">
+            <h1>Okulumuzun Vizyonu ve Tarihçesi</h1>
+            <p>Hatice Büyükbeşe Ortaokulu, geleceğin yetenekli ve sorumlu bireylerini yetiştirme misyonuyla **Gaziantep'in Şahinbey ilçesinde** eğitim vermektedir.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="content-box mission-vision">
+                <h2>Misyonumuz (Görevimiz)</h2>
+                <p>Öğrencilerimizi milli ve manevi değerlere bağlı, eleştirel düşünebilen, araştıran, sorgulayan ve teknolojiyi verimli kullanan bireyler olarak yetiştirmektir. Her öğrencimizin potansiyelini en üst düzeye çıkarmayı hedefliyoruz.</p>
+            </div>
+            
+            <div class="content-box mission-vision">
+                <h2>Vizyonumuz (Gelecek Hedefimiz)</h2>
+                <p>Bölgesinde tercih edilen, akademik başarıda öncü, sosyal, kültürel ve sportif faaliyetlerde adından söz ettiren, çağın gereksinimlerine uygun modern bir eğitim kurumu olmaktır.</p>
+            </div>
+            
+            <div class="content-box about-history">
+                <h2>Tarihçe ve Kurumsal Yapı</h2>
+                <p>**Şahinbey ilçesinde** köklü bir eğitim geleneği oluşturduk. Deneyimli eğitim kadromuz, fiziki imkanlarımız ve öğrenci odaklı yaklaşımımızla sürekli gelişimi ilke edindik.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>📚 Kurulduğu Yer</h3>
+                        <p>Şahinbey, Gaziantep</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🔬 Laboratuvar</h3>
+                        <p>Mevcut</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>💻 Öğrenci Odaklı</h3>
+                        <p>Yaklaşım</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Hatice Büyükbeşe Ortaokulu. Tüm Hakları Saklıdır. | İletişim: 0XXX XXX XX XX</p>
+    </footer>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a692053db7714cb',t:'MTc2NDQ5MjkzMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="./saved_resource.html"></iframe><script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;95d4af946c9a4d229ea725f950960b54&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+  
+
+    <script type="text/javascript">
+
+  </script>
+
+  <script>
+    // tell the embed parent frame the height of the content
+    if (window.parent && window.parent.parent){
+      window.parent.parent.postMessage(["resultsFrame", {
+        height: document.body.getBoundingClientRect().height,
+        slug: ""
+      }], "*")
+    }
+
+    // always overwrite window.name, in case users try to set it manually
+    window.name = "result"
+  </script>
+
+  <script>
+    const allLines = []
+    const cssElement = document.querySelector("#compiled-css")
+
+    window.addEventListener("message", (message) => {
+        if (message.data.console){
+          let insert = document.querySelector("#insert")
+          allLines.push(message.data.console.payload)
+          insert.innerHTML = allLines.join(";\r")
+
+          let result = eval.call(null, message.data.console.payload)
+          if (result !== undefined){
+            console.log(result)
+          }
+        }
+
+      if (message.data.css){
+        cssElement.textContent = message.data.css.payload
+      }
+
+      if (message.data.html){
+        document.body.innerHTML = message.data.html.payload
+      }
+    })
+
+    if (window.parent){
+      window.parent.postMessage({loaded: true}, "*")
+    }
+  </script>
+</body></html>
